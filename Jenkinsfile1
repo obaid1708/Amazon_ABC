@@ -1,0 +1,26 @@
+// added feartue
+// Added feature 1
+// adding here to build
+// added change here
+// addede change here 
+// adding here to trigger
+pipeline {
+agent any
+stages {
+  stage('compile'){
+    steps {
+  sh 'mvn compile'
+  }
+  }
+  stage('test')
+  { steps {
+  sh 'mvn test'
+  }
+  }
+  stage('build'){
+    steps {
+  sh 'mvn clean install'
+}
+  }
+}
+}

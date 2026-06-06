@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="maven-antrun-" default="main">
+  <target name="main">
+    <mkdir dir="/prac/Amazon2/postclean" />
+    <echo file="/prac/Amazon2/postclean/postclean.log" message="Post-clean completed successfully for module: Amazon" />
+    <echo message="Post-clean steps executed successfully." />
+  </target>
+</project>

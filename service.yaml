@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: springboot-service
+  labels:
+    app: amazon-tomcat-app
+spec:
+  type: NodePort
+  ports:
+  - port: 8080       # Service ka port jispar traffic aayega
+    targetPort: 8080 # Pod ka port jahan traffic forward hoga
+    nodePort: 31080  # Yeh port aap cluster ke bahar se access karne ke liye use kar sakte ho (http://<node-ip>:31080)
+  selector:
+    app: amazon-tomcat-app

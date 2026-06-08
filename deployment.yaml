@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: amazon-tomcat-deployment
+  labels:
+    app: amazon-tomcat-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: amazon-tomcat-app
+  template:
+    metadata:
+      labels:
+        app: amazon-tomcat-app
+    spec:
+      # Host network access agar aapko cluster se local ports communicate karne hain
+      hostNetwork: false 
+      containers:
+      - name: amazon-tomcat-container
+        # Pipeline se built hone waali image (latest tag automatically use hoga)
+        image: obaid1708/amazon-tomcat:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080 # Aapka Spring Boot default app port
+        
+        # Resources define kiye hain taaki pod memory crash (OOMKilled) na ho
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1024Mi"
+            cpu: "500m"
+
+        # Liveness aur Readiness probes jo check karengi ki app successfully chal raha hai
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 20
+          periodSeconds: 10
+        livenessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 20
